@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+  color: #172f4b;
+  background: #fcfbf8;
+  font-family: "STIX Two Text", Georgia, serif;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: min(60rem, calc(100% - 3rem));
+  margin: clamp(1.5rem, 5vw, 4.5rem) auto 4rem;
+  border-top: 3px solid #203b58;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 4vw, 3.25rem) 0;
+  border-bottom: 1px solid #b8c1c5;
+}
+
+.eyebrow, h3, th, td::before {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: #79571a;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1, h2 { font-weight: 400; line-height: 1.12; }
+h1 { margin: 0; font-size: clamp(2.4rem, 5.6vw, 4.5rem); letter-spacing: -0.04em; }
+h2 { margin: 0 0 1.35rem; font-size: clamp(1.65rem, 3vw, 2.1rem); }
+h3 { margin: 0 0 0.35rem; }
+.masthead img { width: clamp(6rem, 20vw, 13rem); height: auto; }
+
+section { padding: 2rem 0; }
+section + section { border-top: 1px solid #b8c1c5; }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.details p { margin: 0; font-size: 1.125rem; }
+
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { border-bottom: 1px solid #8999a6; }
+th, td { padding: 0.65rem 1.25rem 0.65rem 0; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+td { border-bottom: 1px solid #d6dcdd; }
+td, p { overflow-wrap: anywhere; }
+a[href] { color: #174c88; text-underline-offset: 0.2em; }
+a[href]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (max-width: 38rem) {
+  body { width: calc(100% - 2rem); }
+  .masthead { gap: 0.75rem; }
+  .masthead img { width: 21%; }
+  .details { grid-template-columns: 1fr; gap: 1.25rem; }
+  thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  tbody, tr { display: block; }
+  tbody tr { padding: 0.5rem 0; border-block-end: 1px solid #d6dcdd; }
+  td { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; padding: 0.35rem 0; border: 0; }
+  td::before { content: attr(data-label); }
+}
